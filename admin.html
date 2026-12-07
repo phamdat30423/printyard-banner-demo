@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage configurable banner pricing, materials, finishing and print rules.">
+  <title>Admin Pricing Panel | Printyard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ec5030'/%3E%3Cpath fill='%231c1b2a' d='M7 8h18l-4.5 5H7V8Zm0 7h14l-4.5 5H7v-5Zm0 7h9v3H7v-3Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="admin">
+  <div class="mode-bar"><div class="shell mode-inner">
+    <span class="mode-label"><i></i><span data-mode>Interactive demo</span></span>
+    <nav aria-label="Demo pages"><a href="index.html">Customer Ordering Page</a><a href="admin.html" aria-current="page">Admin Pricing Panel</a></nav>
+  </div></div>
+  <header class="site-header"><div class="shell site-header-inner">
+    <a class="wordmark" href="index.html" aria-label="Printyard home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 8h18l-4.5 5H7V8Zm0 7h14l-4.5 5H7v-5Zm0 7h9v3H7v-3Z" fill="currentColor"/></svg></span>printyard<span class="wordmark-period">.</span></a>
+    <span class="header-caption">MADE TO MEASURE / PRINTED TO ORDER</span>
+    <a class="button button-secondary admin-storefront" href="index.html">View storefront</a>
+  </div></header>
+  <main class="shell main-content">
+    <div class="intro">
+      <div><span class="eyebrow">PRINT SHOP SETTINGS</span><h1>Pricing Panel<span>.</span></h1><p>Manage what customers can order and how much it costs.</p></div>
+      <div class="intro-note"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg> Store settings</div>
+    </div>
+    <p id="page-error" class="alert" role="alert" hidden></p>
+    <form id="admin-form" class="admin-layout" novalidate hidden>
+      <dl class="admin-kpis" aria-label="Draft settings overview">
+        <div class="panel kpi-card">
+          <dt><span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span>Active materials</dt>
+          <dd id="kpi-materials">—</dd>
+        </div>
+        <div class="panel kpi-card">
+          <dt><span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6"/></svg></span>Active finishing options</dt>
+          <dd id="kpi-finishings">—</dd>
+        </div>
+        <div class="panel kpi-card">
+          <dt><span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h8l10 10-7 7L4 11 3 4Z"/><circle cx="8" cy="8" r="1.25"/></svg></span>Material price / m²</dt>
+          <dd id="kpi-rate">—</dd>
+        </div>
+        <div class="panel kpi-card">
+          <dt><span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM7 9h10v6H7z"/></svg></span>Global max. print size</dt>
+          <dd id="kpi-size">—</dd>
+        </div>
+      </dl>
+      <div class="admin-main">
+        <section class="panel" aria-labelledby="materials-title">
+          <div class="section-heading"><div><h2 id="materials-title">Materials</h2><p>Set rates and optional size limits for each print stock.</p></div><button class="button button-secondary" type="button" id="add-material">+ Add material</button></div>
+          <div class="admin-records" id="admin-materials"></div>
+        </section>
+        <section class="panel" aria-labelledby="finishings-title">
+          <div class="section-heading"><div><h2 id="finishings-title">Finishing options</h2><p>Manage availability, pricing, and live preview effects.</p></div><button class="button button-secondary" type="button" id="add-finishing">+ Add finishing</button></div>
+          <div class="admin-records" id="admin-finishings"></div>
+        </section>
+      </div>
+      <aside class="admin-side" aria-label="Global configuration">
+        <section class="panel" aria-labelledby="dimension-title"><div class="section-heading"><h2 id="dimension-title">Size limits</h2></div>
+          <div class="field-grid">
+            <label class="field" for="minWidthCm">Min. width (cm)<input type="number" step="any" inputmode="decimal" id="minWidthCm" required></label>
+            <label class="field" for="maxWidthCm">Max. width (cm)<input type="number" step="any" inputmode="decimal" id="maxWidthCm" required></label>
+            <label class="field" for="minHeightCm">Min. height (cm)<input type="number" step="any" inputmode="decimal" id="minHeightCm" required></label>
+            <label class="field" for="maxHeightCm">Max. height (cm)<input type="number" step="any" inputmode="decimal" id="maxHeightCm" required></label>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="pricing-title"><div class="section-heading"><h2 id="pricing-title">Pricing rules</h2></div>
+          <div class="field-grid">
+            <label class="field" for="minOrderCharge">Material minimum<input type="number" step="0.01" inputmode="decimal" id="minOrderCharge" min="0" required></label>
+            <label class="field" for="currencySymbol">Currency symbol<input type="text" id="currencySymbol" maxlength="8" required></label>
+          </div>
+          <p class="small muted admin-help">The material minimum applies to each banner before finishing.</p>
+        </section>
+        <section class="panel" aria-labelledby="upload-title"><div class="section-heading"><h2 id="upload-title">Artwork rules</h2></div>
+          <div class="field-stack">
+            <label class="field" for="maxFileSizeMb">Maximum file size (MB)<input type="number" step="any" inputmode="decimal" id="maxFileSizeMb" required></label>
+            <label class="field" for="allowedFormats">Allowed extensions<input type="text" id="allowedFormats" placeholder="pdf, png, jpg" required></label>
+          </div>
+          <p class="small muted admin-help">Supported extensions include PDF, AI, EPS, PNG, JPG, JPEG, WEBP, TIFF, and TIF.</p>
+        </section>
+        <section class="panel admin-actions" aria-labelledby="save-title">
+          <div class="section-heading"><div><h2 id="save-title">Publish changes</h2><p id="save-description">Saved settings update the storefront in this browser.</p></div></div>
+          <label class="field" for="admin-token" id="admin-token-field" hidden>Admin API token<input type="password" id="admin-token" autocomplete="off" spellcheck="false"></label>
+          <p id="admin-error" class="field-error" role="alert" tabindex="-1" hidden></p>
+          <button id="save-config" class="button button-primary full-width" type="submit">Save changes</button>
+          <div class="config-tools"><button class="text-button" type="button" id="export-config">Export JSON</button><label class="button button-secondary import-button" for="import-config">Import JSON<input class="visually-hidden" id="import-config" type="file" accept=".json,application/json"></label></div>
+          <button class="text-button reset-button" type="button" id="reset-config">Reset defaults</button>
+        </section>
+      </aside>
+    </form>
+  </main>
+  <footer class="site-footer"><div class="shell"><span>Printyard / Custom Banner Builder</span><a href="index.html">Customer Ordering Page</a></div></footer>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><div class="dialog-header"><h2 id="reset-title">Reset to defaults?</h2><form method="dialog"><button class="icon-button" aria-label="Close reset dialog">×</button></form></div><p>Load the original rates, materials, finishing options, and limits. Save changes to apply them to the storefront.</p><form method="dialog" class="dialog-actions"><button value="cancel" class="button button-secondary" autofocus>Cancel</button><button value="reset" class="button button-primary">Reset defaults</button></form></dialog>
+  <div id="toast" class="toast" hidden><span id="toast-message" role="status"></span><a id="toast-link" href="index.html" hidden>View storefront</a><button class="icon-button" id="close-toast" type="button" aria-label="Dismiss notification">×</button></div>
+  <noscript><p class="shell alert">Enable JavaScript to manage your banner settings.</p></noscript>
+</body>
+</html>
